@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: advent-of-bugs
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
