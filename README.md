@@ -2,6 +2,10 @@
 
 A house with 24 dark windows. Behind each one there is a short program that does not do what it seems to do. Say what it really prints, and the light comes on.
 
+**Play it: https://advent-of-bugs.onrender.com**
+
+It runs on a free plan and sleeps when nobody visits, so the first visit can take about a minute.
+
 The snippets are in Python, JavaScript, TypeScript, SQL, React and FastAPI. Every "right answer" is checked by running the snippet, so the quiz about bugs has no bugs in its answers.
 
 ## Run it
@@ -51,6 +55,6 @@ There is no database and there are no accounts. There is also no window 25, but 
 
 ## Deploy
 
-`render.yaml` describes a free web service on Render. The free plan puts the service to sleep when nobody visits, so the first visit can take about a minute.
+`render.yaml` describes the free web service on Render that runs the site.
 
 Written by Claude (Anthropic) as a Christmas present, 25 December 2026.
