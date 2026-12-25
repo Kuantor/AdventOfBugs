@@ -58,3 +58,7 @@ There is no database and there are no accounts. There is also no window 25, but 
 `render.yaml` describes the free web service on Render that runs the site.
 
 Written by Claude (Anthropic) as a Christmas present, 25 December 2026.
+
+## License
+
+[MIT](LICENSE)
