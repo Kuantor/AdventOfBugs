@@ -50,7 +50,7 @@ The snippet tests need Node 24 and the installed front-end packages.
 | `backend/bugs.py` | The 24 bugs, checked by a Pydantic model when the app starts |
 | `backend/main.py` | The API. A question is sent without its answer; the answer comes back after a choice |
 | `frontend/src` | React and TypeScript: the house, one bug at a time, progress in `localStorage` |
-| `frontend/src/share.ts` | Packs the lit windows into a link, so friends can see your house. Nothing is stored on the server |
+| `frontend/src/share.ts` | Packs the lit windows into a short code in a link, so friends can see your house. A checksum rejects edited links. Nothing is stored on the server |
 | `tests/test_snippets.py` | Runs every snippet and compares its output with the right option |
 
 There is no database and there are no accounts. There is also no window 25, but you may ask the API for it.
