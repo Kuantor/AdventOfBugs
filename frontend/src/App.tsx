@@ -3,6 +3,8 @@ import { getDoors, type Door } from "./api";
 import { BugView } from "./BugView";
 import { House } from "./House";
 import { useProgress } from "./progress";
+import { fromHash } from "./share";
+import { ShareButton } from "./ShareButton";
 
 function santaSays(score: number) {
   if (score === 24) return "Nobody has ever done this. Santa would like you to review his code.";
@@ -17,12 +19,28 @@ export function App() {
   const [failed, setFailed] = useState(false);
   const [open, setOpen] = useState<number>();
   const { progress, record, reset } = useProgress();
+  const [visited, setVisited] = useState(() => fromHash(location.hash));
 
   const load = useCallback(() => {
     setFailed(false);
     getDoors().then(setDoors, () => setFailed(true));
   }, []);
   useEffect(load, [load]);
+
+  // A link pasted into an open tab changes only the hash, and the page does not reload.
+  useEffect(() => {
+    const visit = () => {
+      setVisited(fromHash(location.hash));
+      setOpen(undefined);
+    };
+    addEventListener("hashchange", visit);
+    return () => removeEventListener("hashchange", visit);
+  }, []);
+
+  function goHome() {
+    history.replaceState(null, "", location.pathname);
+    setVisited(undefined);
+  }
 
   const answered = Object.keys(progress).length;
   const score = Object.values(progress).filter(Boolean).length;
@@ -51,7 +69,18 @@ export function App() {
           </p>
         )}
 
-        {doors && (
+        {doors && visited && (
+          <>
+            <section className="final">
+              <h2>{Object.values(visited).filter(Boolean).length} of 24</h2>
+              <p>You are looking at somebody else's house. Can you light more windows?</p>
+              <button onClick={goHome}>{answered === 0 ? "Play" : "Back to my house"}</button>
+            </section>
+            <House doors={doors} progress={visited} />
+          </>
+        )}
+
+        {doors && !visited && (
           <>
             <p className="status" aria-live="polite">
               {answered === 0 ? "The house is dark. Pick any window." : `${score} lit, ${answered - score} missed, ${24 - answered} still dark`}
@@ -63,6 +92,7 @@ export function App() {
                 <button onClick={reset}>Turn off the lights and start again</button>
               </section>
             )}
+            {answered > 0 && <ShareButton progress={progress} score={score} />}
             <House doors={doors} progress={progress} onOpen={setOpen} />
           </>
         )}

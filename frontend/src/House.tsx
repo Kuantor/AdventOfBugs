@@ -4,7 +4,8 @@ import type { Progress } from "./progress";
 interface Props {
   doors: Door[];
   progress: Progress;
-  onOpen: (number: number) => void;
+  /** Without it the house is only for looking. */
+  onOpen?: (number: number) => void;
 }
 
 export function House({ doors, progress, onOpen }: Props) {
@@ -21,7 +22,8 @@ export function House({ doors, progress, onOpen }: Props) {
               <button
                 id={`window-${number}`}
                 className={`window ${state}`}
-                onClick={() => onOpen(number)}
+                disabled={!onOpen}
+                onClick={() => onOpen?.(number)}
                 aria-label={`Window ${number}, ${lang}, ${label}`}
               >
                 <span className="number">{number}</span>

@@ -30,12 +30,15 @@ h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin:
 h1 { font-size: clamp(2.3rem, 8vw, 3.6rem); }
 .intro { max-width: 32em; margin: 12px auto 0; }
 .status { margin: 14px 0 26px; color: #c3d2e6; }
-.status button, .final button, .error button {
+.status button, .final button, .error button, .share button {
   background: none; border: 1px solid currentColor; border-radius: 4px; padding: 6px 14px;
 }
-.final { margin: 0 auto 30px; max-width: 34em; }
+.final { margin: 24px auto 30px; max-width: 34em; }
 .final h2 { font-size: 2.4rem; color: var(--lamp); }
 .final p { margin: 6px 0 14px; }
+
+.share { margin: -10px 0 26px; }
+.share input { display: block; width: 100%; margin-top: 10px; padding: 8px; font: .85rem var(--mono); }
 
 /* The house */
 .roof {
@@ -55,7 +58,8 @@ h1 { font-size: clamp(2.3rem, 8vw, 3.6rem); }
   border: 4px solid var(--snow); border-bottom-width: 9px; border-radius: 2px;
   background: #1b2b45; color: #dbe6f3; transition: background-color .4s, box-shadow .4s;
 }
-.window:hover { background: #2c446b; }
+.window:disabled { cursor: default; }
+.window:hover:enabled { background: #2c446b; }
 .number { font: 600 clamp(1.3rem, 5vw, 1.9rem)/1 var(--serif); }
 .lang { font-size: clamp(.62rem, 1.9vw, .75rem); line-height: 1.2; }
 .window.lit { background: var(--lamp); color: #4a2f00; box-shadow: 0 0 26px 4px rgb(255 198 92 / .55); }
